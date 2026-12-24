@@ -186,8 +186,9 @@ h1 { font-size: clamp(2.9rem, 6.2vw, 4.9rem); line-height: 1.02; letter-spacing:
 .callout span { display: flex; flex-direction: column; }
 .callout strong { font-size: .86rem; font-weight: 700; }
 .callout small { color: var(--faint); font-size: .74rem; }
-.callout-a { top: 34px; left: -10px; }
-.callout-b { top: 200px; right: -22px; animation-delay: -3s; }
+.callout-a { top: 34px; left: calc(50% - 254px); }
+.callout-b { top: 196px; right: calc(50% - 254px); animation-delay: -3s; }
+.install-main { min-width: 0; }
 @keyframes floaty { 50% { transform: translateY(-9px); } }
 
 .phone-shell { position: relative; padding: 12px; border-radius: 52px; background: linear-gradient(145deg, #3b3348 0%, #16131f 28%, #0c0a12 60%, #2c2638 100%); box-shadow: 0 50px 110px -40px rgba(0, 0, 0, .95), 0 0 0 1px rgba(255, 255, 255, .1), inset 0 1px 1px rgba(255, 255, 255, .25); }

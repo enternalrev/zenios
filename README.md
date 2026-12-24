@@ -62,7 +62,7 @@ assets or binaries from that project and carries its own Liquid Glass identity, 
 - **Local weather, privately** — an optional forecast under the clock from
   [Open-Meteo](https://open-meteo.com/). No API key, only fetched after you grant location access and
   enable it.
-- **Small, fast and honest** — a single universal APK, one activity, no background services, no
+- **Small, fast and honest** — a single universal APK under 2 MB, one activity, no background services, no
   advertising IDs, `allowBackup="false"`.
 
 ### Default volume-key mapping
