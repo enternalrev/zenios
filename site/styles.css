@@ -186,8 +186,9 @@ h1 { font-size: clamp(2.9rem, 6.2vw, 4.9rem); line-height: 1.02; letter-spacing:
 .callout span { display: flex; flex-direction: column; }
 .callout strong { font-size: .86rem; font-weight: 700; }
 .callout small { color: var(--faint); font-size: .74rem; }
-.callout-a { top: 34px; left: calc(50% - 254px); }
-.callout-b { top: 196px; right: calc(50% - 254px); animation-delay: -3s; }
+.callout-a { top: 30px; right: calc(50% + 142px); }
+.callout-b { top: 104px; left: calc(50% + 142px); animation-delay: -3s; }
+@media (max-width: 1279px) { .callout { display: none; } }
 .install-main { min-width: 0; }
 @keyframes floaty { 50% { transform: translateY(-9px); } }
 
