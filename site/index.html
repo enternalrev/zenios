@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zenios — A calm, glassy Android launcher. No ads. No noise.</title>
+  <meta name="description" content="Zenios is a free, open-source Android launcher with a Liquid Glass home screen, smart App Library, Zen Center quick controls and remappable volume-button shortcuts. Zero ads, zero trackers, zero accounts.">
+  <meta name="theme-color" content="#07060c">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="canonical" href="https://enternalrev.github.io/zenios/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zenios">
+  <meta property="og:title" content="Zenios — Your phone, at ease.">
+  <meta property="og:description" content="A Liquid Glass Android launcher with smart folders, Zen Center quick controls and volume keys that do more. No ads. No accounts. No tracking.">
+  <meta property="og:url" content="https://enternalrev.github.io/zenios/">
+  <meta property="og:image" content="https://enternalrev.github.io/zenios/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zenios — Your phone, at ease.">
+  <meta name="twitter:description" content="Liquid Glass launcher. No ads. No noise. Free & open source for Android 8.0+.">
+  <meta name="twitter:image" content="https://enternalrev.github.io/zenios/assets/og.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4.5 20h15"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.3 4.3L19 7"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v6c0 4.6-3.1 7.9-7.5 9.5C7.6 19.9 4.5 16.6 4.5 12V6L12 3z"/><path d="M8.7 12.2l2.4 2.4 4.2-4.7"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9L12 3.5z"/><path d="M18.5 16l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5M12 14.5v2.5"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l2 2.5h-15l2-2.5z"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.5 9.5a12.5 12.5 0 0 1 17 0M6.5 13a8.2 8.2 0 0 1 11 0M9.5 16.4a4 4 0 0 1 5 0"/><circle cx="12" cy="19.4" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-bluetooth" viewBox="0 0 24 24"><path d="M8 7.5l8 8.5-4 3.5V4.5l4 3.5-8 8.5"/></symbol>
+  <symbol id="i-torch" viewBox="0 0 24 24"><path d="M9 3h6l-.8 4.5H9.8L9 3zM9.8 7.5h4.4V21H9.8V7.5z"/><path d="M12 11.5v4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 2-.9 2-1.9 0-.5-.2-.9-.4-1.2-.3-.4-.4-.8-.4-1.2 0-1 .8-1.8 1.8-1.8h1.8a3.7 3.7 0 0 0 3.7-3.7c0-4.1-3.8-7.2-8.5-7.2z"/><circle cx="7.8" cy="11.2" r="1" fill="currentColor" stroke="none"/><circle cx="10.6" cy="7.6" r="1" fill="currentColor" stroke="none"/><circle cx="15.2" cy="8.4" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="6.5" rx="2"/><rect x="3.5" y="14" width="17" height="4.5" rx="2"/><path d="M7 8.7h4M7 16.2h3"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4 4 0 0 1-.4-8 5.6 5.6 0 0 1 10.8 1.1A3.5 3.5 0 0 1 17 18.5H7z"/></symbol>
+</svg>
+
+<div class="backdrop" aria-hidden="true">
+  <span class="blob blob-a"></span>
+  <span class="blob blob-b"></span>
+  <span class="blob blob-c"></span>
+  <span class="blob blob-d"></span>
+  <span class="grid-lines"></span>
+</div>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Zenios home">
+      <img src="assets/icon-192.png" width="34" height="34" alt="">
+      <span>Zenios</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#volume">Volume keys</a>
+      <a href="#themes">Themes</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/enternalrev/zenios" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm nav-gh" href="https://github.com/enternalrev/zenios" target="_blank" rel="noopener" aria-label="Zenios on GitHub">
+        <svg class="ic ic-fill"><use href="#i-github"/></svg><span>Star</span>
+      </a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/enternalrev/zenios/releases/download/v1.0.0/zenios-1.0.0.apk">
+        <svg class="ic"><use href="#i-download"/></svg>Download
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================== HERO ============================== -->
+  <section class="hero wrap" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="pulse-dot"></span> Liquid Glass 2.0 · Free &amp; open source · No ads</p>
+      <h1>Your phone,<br><span class="grad">at ease.</span></h1>
+      <p class="lead">
+        Zenios is a calm, glassy Android launcher that puts your apps first and gets everything
+        else out of the way. Smart folders, a one-swipe Zen Center and volume keys that actually
+        do something — with <strong>zero ads, trackers or accounts</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="https://github.com/enternalrev/zenios/releases/download/v1.0.0/zenios-1.0.0.apk">
+          <svg class="ic"><use href="#i-download"/></svg>
+          Download Zenios 1.0.0
+        </a>
+        <a class="btn btn-ghost btn-lg" href="https://github.com/enternalrev/zenios" target="_blank" rel="noopener">
+          <svg class="ic ic-fill"><use href="#i-github"/></svg>
+          View source
+        </a>
+      </div>
+      <ul class="specs" aria-label="App facts">
+        <li><svg class="ic"><use href="#i-check"/></svg> Android 8.0+</li>
+        <li><svg class="ic"><use href="#i-check"/></svg> Kotlin + Jetpack Compose</li>
+        <li><svg class="ic"><use href="#i-check"/></svg> 100% free &amp; open source</li>
+      </ul>
+      <a class="maker" href="https://github.com/enternalrev" target="_blank" rel="noopener">
+        <img src="assets/creator-192.jpg" width="44" height="44" alt="enternalrev avatar">
+        <span>
+          <strong>Built by enternalrev</strong>
+          <small>Independent developer · source on GitHub</small>
+        </span>
+        <svg class="ic"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
+
+    <div class="hero-stage">
+      <div class="callout callout-a glass-chip">
+        <svg class="ic"><use href="#i-shield"/></svg>
+        <span><strong>0 ads</strong><small>0 trackers · 0 accounts</small></span>
+      </div>
+      <div class="callout callout-b glass-chip">
+        <svg class="ic"><use href="#i-volume"/></svg>
+        <span><strong>Volume keys, remapped</strong><small>Tap · hold · make it yours</small></span>
+      </div>
+
+      <div class="phone-shell">
+        <div class="phone" id="phone" data-screen="home" aria-label="Zenios app preview">
+          <div class="phone-screen">
+
+            <!-- ---------- HOME PREVIEW ---------- -->
+            <div class="screen screen-home is-active" data-screen="home">
+              <div class="statusbar"><span>9:41</span><span class="status-icons"><i class="sig"></i><i class="wifi"></i><i class="batt"></i></span></div>
+              <div class="m-top">
+                <div class="m-brand glass">
+                  <img src="assets/icon-192.png" width="20" height="20" alt="">
+                  <b>Zenios</b><span class="m-dot"></span><em>Liquid Glass</em>
+                </div>
+                <div class="m-top-actions">
+                  <span class="m-round glass"><svg class="ic"><use href="#i-search"/></svg></span>
+                  <img class="m-avatar" src="assets/creator-192.jpg" width="28" height="28" alt="">
+                </div>
+              </div>
+              <div class="m-clock">
+                <div class="m-time">09:41</div>
+                <div class="m-date">Thursday, 24 December</div>
+                <div class="m-weather glass">
+                  <svg class="ic"><use href="#i-sun"/></svg>
+                  <b>24°</b><span></span><em>Clear · Local</em>
+                </div>
+              </div>
+
+              <div class="m-grid" aria-hidden="true">
+                <div class="m-app"><span class="ic-tile t-phone"><svg viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8a15.3 15.3 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg></span><small>Phone</small></div>
+                <div class="m-app"><span class="ic-tile t-msg"><svg viewBox="0 0 24 24"><path fill="#fff" d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9.5L5 20.5V17h0a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><circle cx="8" cy="10.5" r="1.15" fill="#3b82f6"/><circle cx="12" cy="10.5" r="1.15" fill="#3b82f6"/><circle cx="16" cy="10.5" r="1.15" fill="#3b82f6"/></svg></span><small>Messages</small></div>
+                <div class="m-app"><span class="ic-tile t-cam"><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="13" rx="3.4" fill="#fff" opacity=".94"/><path d="M8 6.5l1.4-2h5.2l1.4 2z" fill="#fff" opacity=".94"/><circle cx="12" cy="13" r="4" fill="#1e293b"/><circle cx="12" cy="13" r="2.2" fill="#93c5fd"/></svg></span><small>Camera</small></div>
+                <div class="m-app"><span class="ic-tile t-gallery"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="7.5" rx="2.6" ry="4" fill="#fff" opacity=".95"/><ellipse cx="12" cy="16.5" rx="2.6" ry="4" fill="#fde047" opacity=".95"/><ellipse cx="7.5" cy="12" rx="4" ry="2.6" fill="#f87171" opacity=".95"/><ellipse cx="16.5" cy="12" rx="4" ry="2.6" fill="#60a5fa" opacity=".95"/><circle cx="12" cy="12" r="2.4" fill="#fff"/></svg></span><small>Gallery</small></div>
+
+                <div class="m-app"><span class="ic-tile t-maps"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.5c-3.9 0-7 3.1-7 7 0 5.2 7 12 7 12s7-6.8 7-12c0-3.9-3.1-7-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg></span><small>Maps</small></div>
+                <div class="m-app"><span class="ic-tile t-chrome"><span class="chrome"><i></i></span></span><small>Browser</small></div>
+                <div class="m-app"><span class="ic-tile t-play"><svg viewBox="0 0 24 24"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#34d399"/><stop offset="1" stop-color="#f43f5e"/></linearGradient></defs><path d="M6 3.6v16.8L19.5 12 6 3.6z" fill="url(#pg)"/></svg></span><small>Play</small></div>
+                <div class="m-app"><span class="ic-tile t-yt"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4.4" fill="#fff"/><path d="M10 8.8l6 3.2-6 3.2V8.8z" fill="#ef4444"/></svg></span><small>YouTube</small></div>
+
+                <div class="m-app"><span class="ic-tile t-ig"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="#fff" stroke="none"/></svg></span><small>Instagram</small></div>
+                <div class="m-app"><span class="ic-tile t-wa"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.3 20.7l4.4-1.1A8.8 8.8 0 1 0 12 3.2zm4.6 12.4c-.2.6-1.2 1.1-1.7 1.2-.5 0-1 .3-3.3-.7-2.7-1.2-4.4-4-4.6-4.2-.1-.2-1-1.6-1-3s.7-2.1 1-2.4c.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.3.3c-.1.1-.2.3-.1.5.1.3.7 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.2.4-.2.6-.1l2 1c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg></span><small>WhatsApp</small></div>
+                <div class="m-app"><span class="ic-tile t-spot"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><path d="M6.5 9.4c3.7-1 7.8-.7 11.1 1.1"/><path d="M7.3 12.7c3-.8 6.3-.5 9 1"/><path d="M8.2 15.8c2.3-.6 4.7-.3 6.7.8"/></svg></span><small>Spotify</small></div>
+                <div class="m-app"><span class="ic-tile t-mail"><svg viewBox="0 0 24 24"><path d="M4 6.5v11c0 .6.5 1 1 1h1.5V10l5.5 4 5.5-4v8.5H19c.5 0 1-.4 1-1v-11l-8 6-8-6z" fill="#ef4444"/><path d="M4 6.5c.3-.4.8-.6 1.4-.4L12 11l6.6-4.9c.6-.2 1.1 0 1.4.4" fill="none" stroke="#f59e0b" stroke-width="2.2"/></svg></span><small>Mail</small></div>
+
+                <div class="m-app"><span class="ic-tile t-cal"><span class="cal-top"></span><b>24</b></span><small>Calendar</small></div>
+                <div class="m-app"><span class="ic-tile t-clock"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.2V12l3.2 2"/></svg></span><small>Clock</small></div>
+                <div class="m-app"><span class="ic-tile t-files"><svg viewBox="0 0 24 24"><path fill="#3b82f6" d="M3.5 7.2c0-1.2 1-2.2 2.2-2.2h4l2 2.2h6.6c1.2 0 2.2 1 2.2 2.2v7.4c0 1.2-1 2.2-2.2 2.2H5.7c-1.2 0-2.2-1-2.2-2.2V7.2z"/><path fill="#60a5fa" d="M3.5 10h17v6.8c0 1.2-1 2.2-2.2 2.2H5.7c-1.2 0-2.2-1-2.2-2.2V10z"/></svg></span><small>Files</small></div>
+                <div class="m-app"><span class="ic-tile t-set"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 8h9M18 8h1M5 16h1M10 16h9"/><circle cx="16" cy="8" r="2.2"/><circle cx="8" cy="16" r="2.2"/></svg></span><small>Settings</small></div>
+              </div>
+
+              <div class="m-search glass">
+                <svg class="ic"><use href="#i-search"/></svg><span>Search apps</span><em>Swipe down</em>
+              </div>
+              <div class="m-dock glass">
+                <span class="ic-tile t-phone sm"><svg viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8a15.3 15.3 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z"/></svg></span>
+                <span class="ic-tile t-msg sm"><svg viewBox="0 0 24 24"><path fill="#fff" d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9.5L5 20.5V17h0a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg></span>
+                <span class="ic-tile t-chrome sm"><span class="chrome"><i></i></span></span>
+                <span class="ic-tile t-cam sm"><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="13" rx="3.4" fill="#fff" opacity=".94"/><circle cx="12" cy="13" r="4" fill="#1e293b"/><circle cx="12" cy="13" r="2.2" fill="#93c5fd"/></svg></span>
+              </div>
+            </div>
+
+            <!-- ---------- APP LIBRARY PREVIEW ---------- -->
+            <div class="screen screen-library" data-screen="library">
+              <div class="statusbar"><span>9:41</span><span class="status-icons"><i class="sig"></i><i class="wifi"></i><i class="batt"></i></span></div>
+              <div class="lib-bg"></div>
+              <div class="lib-head">
+                <span class="m-round glass"><svg class="ic" style="transform:rotate(180deg)"><use href="#i-chevron"/></svg></span>
+                <div class="lib-title"><h4>App Library</h4><p>42 apps · sorted by Zenios</p></div>
+                <span class="m-round glass"><svg class="ic"><use href="#i-grid"/></svg></span>
+              </div>
+              <div class="lib-search glass"><svg class="ic"><use href="#i-search"/></svg><span>Search apps, games, tools…</span></div>
+              <div class="lib-seg glass"><b class="on">Smart folders</b><span>A – Z</span></div>
+              <div class="lib-grid">
+                <div class="folder glass">
+                  <div class="folder-top"><span class="folder-ic"><svg class="ic"><use href="#i-sparkle"/></svg></span><em>8</em></div>
+                  <div class="folder-apps"><i class="fa a1"></i><i class="fa a2"></i><i class="fa a3"></i><i class="fa a4"></i></div>
+                  <div class="folder-name">Social <svg class="ic"><use href="#i-chevron"/></svg></div>
+                </div>
+                <div class="folder glass">
+                  <div class="folder-top"><span class="folder-ic"><svg class="ic"><use href="#i-sparkle"/></svg></span><em>6</em></div>
+                  <div class="folder-apps"><i class="fa b1"></i><i class="fa b2"></i><i class="fa b3"></i><i class="fa b4"></i></div>
+                  <div class="folder-name">Games <svg class="ic"><use href="#i-chevron"/></svg></div>
+                </div>
+                <div class="folder glass">
+                  <div class="folder-top"><span class="folder-ic"><svg class="ic"><use href="#i-sparkle"/></svg></span><em>7</em></div>
+                  <div class="folder-apps"><i class="fa c1"></i><i class="fa c2"></i><i class="fa c3"></i><i class="fa c4"></i></div>
+                  <div class="folder-name">Entertainment <svg class="ic"><use href="#i-chevron"/></svg></div>
+                </div>
+                <div class="folder glass">
+                  <div class="folder-top"><span class="folder-ic"><svg class="ic"><use href="#i-sparkle"/></svg></span><em>5</em></div>
+                  <div class="folder-apps"><i class="fa d1"></i><i class="fa d2"></i><i class="fa d3"></i><i class="fa d4"></i></div>
+                  <div class="folder-name">Productivity <svg class="ic"><use href="#i-chevron"/></svg></div>
+                </div>
+                <div class="folder glass">
+                  <div class="folder-top"><span class="folder-ic"><svg class="ic"><use href="#i-sparkle"/></svg></span><em>4</em></div>
+                  <div class="folder-apps"><i class="fa e1"></i><i class="fa e2"></i><i class="fa e3"></i><i class="fa e4"></i></div>
+                  <div class="folder-name">Finance <svg class="ic"><use href="#i-chevron"/></svg></div>
+                </div>
+                <div class="folder glass">
+                  <div class="folder-top"><span class="folder-ic"><svg class="ic"><use href="#i-sparkle"/></svg></span><em>9</em></div>
+                  <div class="folder-apps"><i class="fa f1"></i><i class="fa f2"></i><i class="fa f3"></i><i class="fa f4"></i></div>
+                  <div class="folder-name">Utilities <svg class="ic"><use href="#i-chevron"/></svg></div>
+                </div>
+              </div>
+              <div class="lib-rail" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><span>L</span><span>M</span><span>N</span><span>O</span><span>P</span><span>Q</span><span>R</span><span>S</span><span>T</span><span>U</span><span>V</span><span>W</span><span>X</span><span>Y</span><span>Z</span><span>#</span></div>
+            </div>
+
+            <!-- ---------- ZEN CENTER PREVIEW ---------- -->
+            <div class="screen screen-zen" data-screen="zen">
+              <div class="zen-underlay">
+                <div class="statusbar"><span>9:41</span><span class="status-icons"><i class="sig"></i><i class="wifi"></i><i class="batt"></i></span></div>
+                <div class="zen-time">09:41</div>
+              </div>
+              <div class="zen-sheet">
+                <div class="sheet-handle"></div>
+                <div class="zen-head">
+                  <div><h4>Zen Center</h4><p>Quiet control, one tap away</p></div>
+                  <span class="m-round glass"><svg class="ic"><use href="#i-chevron"/></svg></span>
+                </div>
+                <div class="zen-tiles">
+                  <div class="ztile on"><span class="zic"><svg class="ic"><use href="#i-bell"/></svg></span><b>Ring</b><small>Tap to silence</small><i class="zstate"></i></div>
+                  <div class="ztile"><span class="zic"><svg class="ic"><use href="#i-torch"/></svg></span><b>Flashlight</b><small>Off · tap to turn on</small><i class="zstate"></i></div>
+                  <div class="ztile"><span class="zic"><svg class="ic"><use href="#i-wifi"/></svg></span><b>Wi-Fi</b><small>Network panel</small><i class="zstate"></i></div>
+                  <div class="ztile"><span class="zic"><svg class="ic"><use href="#i-bluetooth"/></svg></span><b>Bluetooth</b><small>Devices &amp; pairing</small><i class="zstate"></i></div>
+                </div>
+                <div class="zen-slider-block">
+                  <label>BRIGHTNESS</label>
+                  <div class="zslider"><span class="fill" style="--v:72%"></span><svg class="ic"><use href="#i-sun"/></svg><em>72%</em></div>
+                </div>
+                <div class="zen-slider-block">
+                  <label>MEDIA VOLUME</label>
+                  <div class="zslider"><span class="fill" style="--v:47%"></span><svg class="ic"><use href="#i-volume"/></svg><em>7/15</em></div>
+                </div>
+                <div class="zen-chips">
+                  <span class="glass">Search</span><span class="glass">Appearance</span><span class="glass">All settings</span>
+                </div>
+                <div class="zen-hint">
+                  <span class="m-round glass"><svg class="ic"><use href="#i-volume"/></svg></span>
+                  <p>Hold <b>Volume Down</b> on Home to flip Ring / Silent. Remap both keys in Settings.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+          <div class="phone-glare" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="screen-tabs" role="tablist" aria-label="Preview Zenios screens">
+        <button class="tab is-active" role="tab" aria-selected="true" data-screen="home">Home</button>
+        <button class="tab" role="tab" aria-selected="false" data-screen="library">App Library</button>
+        <button class="tab" role="tab" aria-selected="false" data-screen="zen">Zen Center</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== STAT STRIP ============================== -->
+  <section class="strip wrap" aria-label="Zenios at a glance">
+    <div class="strip-in glass-card reveal">
+      <div class="stat"><b>0</b><span>ads or ad SDKs</span></div>
+      <div class="stat"><b>0</b><span>analytics &amp; trackers</span></div>
+      <div class="stat"><b>0</b><span>accounts or billing</span></div>
+      <div class="stat"><b>5</b><span>volume-key actions</span></div>
+      <div class="stat"><b>∞</b><span>ways to make it yours</span></div>
+    </div>
+  </section>
+
+  <!-- ============================== VOLUME KEYS ============================== -->
+  <section class="section wrap" id="volume">
+    <div class="section-head reveal">
+      <p class="kicker"><svg class="ic"><use href="#i-volume"/></svg> Volume buttons, reimagined</p>
+      <h2>Two keys. <span class="grad">Four shortcuts.</span></h2>
+      <p class="section-lead">
+        Inspired by a community request to add volume-key actions (ring / silent included), Zenios turns
+        the volume rocker into your fastest shortcut on Home. Tap or hold — then remap any slot in Settings.
+      </p>
+    </div>
+
+    <div class="volume-grid">
+      <div class="volume-copy reveal">
+        <div class="map-list">
+          <div class="map-row glass-card">
+            <span class="keycap">Vol <b>+</b></span>
+            <div><small>Single press</small><strong>App Library</strong></div>
+            <span class="map-ic"><svg class="ic"><use href="#i-grid"/></svg></span>
+          </div>
+          <div class="map-row glass-card">
+            <span class="keycap">Vol <b>+</b></span>
+            <div><small>Long-press · ~0.4 s</small><strong>Search</strong></div>
+            <span class="map-ic"><svg class="ic"><use href="#i-search"/></svg></span>
+          </div>
+          <div class="map-row glass-card">
+            <span class="keycap">Vol <b>−</b></span>
+            <div><small>Single press</small><strong>Zen Center</strong></div>
+            <span class="map-ic"><svg class="ic"><use href="#i-sparkle"/></svg></span>
+          </div>
+          <div class="map-row glass-card">
+            <span class="keycap">Vol <b>−</b></span>
+            <div><small>Long-press · ~0.4 s</small><strong>Ring / Silent</strong></div>
+            <span class="map-ic"><svg class="ic"><use href="#i-bell"/></svg></span>
+          </div>
+        </div>
+        <p class="fine">
+          Every slot can be set to App Library, Zen Center, Search, Ring / Silent or left alone.
+          Turn the whole thing off whenever you want plain volume keys back.
+          <a href="https://github.com/anthropics/claude-code/issues/110748" target="_blank" rel="noopener">See the original feature request <svg class="ic"><use href="#i-arrow"/></svg></a>
+        </p>
+      </div>
+
+      <div class="rocker-card glass-card reveal">
+        <div class="rocker-head">
+          <span class="live-dot"></span>
+          <p>Try it — tap for a press, hold for a long-press</p>
+        </div>
+        <div class="rocker">
+          <button class="rocker-btn" id="volUp" type="button" aria-label="Volume Up: tap for App Library, hold for Search">
+            <span class="rc-ic"><svg class="ic"><use href="#i-volume"/></svg></span>
+            <span class="rc-text"><b>Volume Up</b><small>tap · hold</small></span>
+            <span class="rc-key">+</span>
+          </button>
+          <button class="rocker-btn" id="volDown" type="button" aria-label="Volume Down: tap for Zen Center, hold for Ring or Silent">
+            <span class="rc-ic"><svg class="ic"><use href="#i-volume"/></svg></span>
+            <span class="rc-text"><b>Volume Down</b><small>tap · hold</small></span>
+            <span class="rc-key">−</span>
+          </button>
+        </div>
+        <div class="rocker-out" id="rockerOut" aria-live="polite">
+          <span class="ro-ic"><svg class="ic"><use href="#i-key"/></svg></span>
+          <div>
+            <small id="rockerKicker">Waiting for a key</small>
+            <strong id="rockerTitle">Tap or hold a volume key</strong>
+            <p id="rockerDesc">Single press and long-press can run different actions.</p>
+          </div>
+        </div>
+        <div class="rocker-foot">
+          <span><i class="lg short"></i> tap</span>
+          <span><i class="lg long"></i> hold 0.4 s</span>
+          <span class="ro-note">demo runs right here in your browser</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== FEATURES BENTO ============================== -->
+  <section class="section wrap" id="features">
+    <div class="section-head reveal">
+      <p class="kicker"><svg class="ic"><use href="#i-sparkle"/></svg> Everything you need, nothing you don't</p>
+      <h2>Quietly <span class="grad">brilliant</span> by default.</h2>
+      <p class="section-lead">A launcher that feels like it was designed for your hand — and respects your attention.</p>
+    </div>
+
+    <div class="bento">
+      <article class="bento-card span-3 glass-card reveal">
+        <div class="bc-copy">
+          <span class="bc-ic"><svg class="ic"><use href="#i-grid"/></svg></span>
+          <h3>Smart App Library</h3>
+          <p>Every app is sorted automatically into gentle folders — Social, Games, Entertainment, Finance and more — or switch to a crisp A–Z list with an alphabet rail.</p>
+        </div>
+        <div class="bc-art lib-art" aria-hidden="true">
+          <div class="mini-folder"><span class="mf-ic"></span><b>Social</b><em>8</em></div>
+          <div class="mini-folder"><span class="mf-ic g2"></span><b>Games</b><em>6</em></div>
+          <div class="mini-folder"><span class="mf-ic g3"></span><b>Finance</b><em>4</em></div>
+          <div class="mini-alpha"><span>A</span><span>B</span><span class="on">C</span><span>D</span><span>E</span><span>F</span></div>
+        </div>
+      </article>
+
+      <article class="bento-card span-3 glass-card reveal">
+        <div class="bc-copy">
+          <span class="bc-ic"><svg class="ic"><use href="#i-sparkle"/></svg></span>
+          <h3>Zen Center</h3>
+          <p>Ring / Silent, flashlight, Wi-Fi and Bluetooth tiles sit above glassy sliders for brightness and media volume. The default Volume Down shortcut opens it on Home.</p>
+        </div>
+        <div class="bc-art zen-art" aria-hidden="true">
+          <div class="za-tile on"><svg class="ic"><use href="#i-bell"/></svg><span></span></div>
+          <div class="za-tile"><svg class="ic"><use href="#i-torch"/></svg><span></span></div>
+          <div class="za-tile"><svg class="ic"><use href="#i-wifi"/></svg><span></span></div>
+          <div class="za-tile"><svg class="ic"><use href="#i-bluetooth"/></svg><span></span></div>
+          <div class="za-slider"><i style="width:72%"></i><svg class="ic"><use href="#i-sun"/></svg><em>72%</em></div>
+        </div>
+      </article>
+
+      <article class="bento-card span-2 glass-card reveal">
+        <span class="bc-ic"><svg class="ic"><use href="#i-palette"/></svg></span>
+        <h3>Make it yours</h3>
+        <p>Rename apps, swap any icon for your own picture, hide what you don't need, adjust icon size and shape, pick 4 or 5 columns, and build a four-app dock.</p>
+        <div class="bc-art shapes-art" aria-hidden="true">
+          <span class="sh sq"></span><span class="sh ci"></span><span class="sh ro"></span>
+          <em>Rename · Re-icon · Hide</em>
+        </div>
+      </article>
+
+      <article class="bento-card span-2 glass-card reveal">
+        <span class="bc-ic"><svg class="ic"><use href="#i-heart"/></svg></span>
+        <h3>Themes &amp; wallpapers</h3>
+        <p>Glass, Clear and Midnight finishes, four glow accents, and hand-built wallpapers — Aurora, Ember, Dusk and Lagoon — or bring your own photo.</p>
+        <div class="bc-art walls-art" aria-hidden="true">
+          <span class="wa aurora"></span><span class="wa ember"></span><span class="wa dusk"></span><span class="wa lagoon"></span><span class="wa photo"><svg class="ic"><use href="#i-heart"/></svg></span>
+        </div>
+      </article>
+
+      <article class="bento-card span-2 glass-card reveal">
+        <span class="bc-ic"><svg class="ic"><use href="#i-search"/></svg></span>
+        <h3>Swipe to search</h3>
+        <p>Swipe down anywhere on Home for a full-screen command palette. Find apps by name, package or category — or jump straight to a quick action.</p>
+        <div class="bc-art search-art" aria-hidden="true">
+          <div class="sa-bar"><svg class="ic"><use href="#i-search"/></svg><span>spo</span><i class="caret"></i></div>
+          <div class="sa-res"><span class="dot"></span><b>Spotify</b><em>Entertainment</em></div>
+        </div>
+      </article>
+
+      <article class="bento-card span-3 glass-card reveal">
+        <div class="bc-row">
+          <div class="bc-copy">
+            <span class="bc-ic"><svg class="ic"><use href="#i-cloud"/></svg></span>
+            <h3>A forecast, not a file on you</h3>
+            <p>Local weather sits under the clock, powered by Open-Meteo. No API key, no ad profile, no background tracking — just one small forecast when you ask for it.</p>
+          </div>
+          <div class="bc-art weather-art" aria-hidden="true">
+            <div class="w-sun"><svg class="ic"><use href="#i-sun"/></svg></div>
+            <div class="w-temp">24°</div>
+            <div class="w-meta">Clear · Local<br><small>Open-Meteo</small></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="bento-card span-3 glass-card reveal">
+        <div class="bc-row">
+          <div class="bc-copy">
+            <span class="bc-ic"><svg class="ic"><use href="#i-shield"/></svg></span>
+            <h3>No ads. No accounts. No nonsense.</h3>
+            <p>No AdMob, no Firebase, no billing libraries, no analytics and no sneaky permissions. Built in the open with Kotlin and Jetpack Compose — read every line or fork it.</p>
+          </div>
+          <div class="bc-art shield-art" aria-hidden="true">
+            <div class="shield-ring"><svg class="ic"><use href="#i-shield"/></svg></div>
+            <ul><li><svg class="ic"><use href="#i-check"/></svg> MIT licensed</li><li><svg class="ic"><use href="#i-check"/></svg> 16 MB APK</li><li><svg class="ic"><use href="#i-check"/></svg> Android 8.0+</li></ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================== THEMES ============================== -->
+  <section class="section wrap" id="themes">
+    <div class="section-head reveal">
+      <p class="kicker"><svg class="ic"><use href="#i-palette"/></svg> Bring your own world</p>
+      <h2>Four moods. <span class="grad">One you.</span></h2>
+      <p class="section-lead">Hand-tuned procedural wallpapers are painted live on your screen, so they stay crisp at any size. Pick a preset or set any photo as your backdrop.</p>
+    </div>
+    <div class="wall-grid">
+      <figure class="wall-card reveal">
+        <div class="wall aurora"><div class="wall-ui"><b>09:41</b><span class="wall-pill glass">24° Clear</span></div></div>
+        <figcaption><b>Aurora</b><span>Cool cyan, violet and a hint of sunrise</span></figcaption>
+      </figure>
+      <figure class="wall-card reveal">
+        <div class="wall ember"><div class="wall-ui"><b>09:41</b><span class="wall-pill glass">24° Clear</span></div></div>
+        <figcaption><b>Ember</b><span>Warm amber glow with deep rose</span></figcaption>
+      </figure>
+      <figure class="wall-card reveal">
+        <div class="wall dusk"><div class="wall-ui"><b>09:41</b><span class="wall-pill glass">24° Clear</span></div></div>
+        <figcaption><b>Dusk</b><span>Violet twilight over a blue horizon</span></figcaption>
+      </figure>
+      <figure class="wall-card reveal">
+        <div class="wall lagoon"><div class="wall-ui"><b>09:41</b><span class="wall-pill glass">24° Clear</span></div></div>
+        <figcaption><b>Lagoon</b><span>Sea-glass teal and indigo</span></figcaption>
+      </figure>
+    </div>
+    <div class="theme-row glass-card reveal">
+      <div class="tr-group">
+        <small>FINISH</small>
+        <div class="chips"><span class="chip on">Glass</span><span class="chip">Clear</span><span class="chip">Midnight</span></div>
+      </div>
+      <div class="tr-group">
+        <small>ACCENT GLOW</small>
+        <div class="chips">
+          <span class="chip swatch"><i style="--a:#ffb454;--b:#ff7a45"></i>Zen</span>
+          <span class="chip swatch"><i style="--a:#67e8f9;--b:#8b5cf6"></i>Aurora</span>
+          <span class="chip swatch"><i style="--a:#ff9ec7;--b:#c084fc"></i>Sakura</span>
+          <span class="chip swatch"><i style="--a:#5eead4;--b:#86efac"></i>Matcha</span>
+        </div>
+      </div>
+      <div class="tr-group">
+        <small>ICON SHAPE</small>
+        <div class="chips"><span class="chip on">Squircle</span><span class="chip">Circle</span><span class="chip">Rounded</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== INSTALL ============================== -->
+  <section class="section wrap" id="install">
+    <div class="install-card glass-card reveal">
+      <div class="install-main">
+        <div class="install-brand">
+          <img src="assets/icon-192.png" width="72" height="72" alt="Zenios app icon">
+          <div>
+            <p class="kicker">Free download</p>
+            <h2>Get <span class="grad">Zenios 1.0.0</span></h2>
+          </div>
+        </div>
+        <p class="install-lead">
+          One signed APK. No ads, no in-app purchases, no account screen. Works on Android 8.0 and newer,
+          and never needs to be your default launcher until you say so.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" href="https://github.com/enternalrev/zenios/releases/download/v1.0.0/zenios-1.0.0.apk">
+            <svg class="ic"><use href="#i-download"/></svg>
+            Download Zenios 1.0.0
+            <span class="btn-meta">APK · 14 MB</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/enternalrev/zenios/releases" target="_blank" rel="noopener">
+            All releases
+            <svg class="ic"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+        <div class="install-meta">
+          <span class="pill"><svg class="ic"><use href="#i-check"/></svg> Android 8.0+</span>
+          <span class="pill"><svg class="ic"><use href="#i-check"/></svg> Universal APK</span>
+          <span class="pill"><svg class="ic"><use href="#i-check"/></svg> Signed release build</span>
+          <span class="pill"><svg class="ic"><use href="#i-check"/></svg> MIT license</span>
+        </div>
+        <details class="sha">
+          <summary>Verify the download</summary>
+          <p>Compare the SHA-256 of <code>zenios-1.0.0.apk</code> with the checksum published on the release page:</p>
+          <code class="sha-code" id="shaCode">SHA-256 is listed with the release assets and below once published.</code>
+        </details>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="step-n">1</span>
+          <div><b>Download the APK</b><p>Grab <code>zenios-1.0.0.apk</code> straight from GitHub Releases.</p></div>
+        </li>
+        <li>
+          <span class="step-n">2</span>
+          <div><b>Allow install from this source</b><p>If Android asks, allow your browser or file manager to install unknown apps.</p></div>
+        </li>
+        <li>
+          <span class="step-n">3</span>
+          <div><b>Open Zenios and settle in</b><p>Choose “Set Zenios as default Home” when you're ready. Not feeling it? Uninstall like any app.</p></div>
+        </li>
+        <li class="step-tip">
+          <span class="step-n"><svg class="ic"><use href="#i-sparkle"/></svg></span>
+          <div><b>After install, try this</b><p>On Home, hold <b>Volume Down</b> for Ring / Silent, or tap <b>Volume Up</b> to open your App Library.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================== MAKER ============================== -->
+  <section class="section wrap" id="maker">
+    <div class="maker-card glass-card reveal">
+      <img class="maker-big" src="assets/creator.jpg" width="132" height="132" alt="Manga avatar of enternalrev">
+      <div class="maker-copy">
+        <p class="kicker">Built in the open by</p>
+        <h2>enternalrev</h2>
+        <p>
+          Zenios started as a simple wish: a launcher that feels modern, does more with the buttons that are
+          already on your phone, and never sells your attention. It's written from scratch in Kotlin, and every
+          release is tied to the public source on GitHub.
+        </p>
+        <p class="credit">
+          Inspired by the MRiOS Launcher concept by Rakshittips — rebuilt with a new Liquid Glass identity,
+          original code and zero ads. No original MRiOS assets or binaries are bundled.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/enternalrev" target="_blank" rel="noopener">
+            <svg class="ic ic-fill"><use href="#i-github"/></svg> Follow enternalrev
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/Rakshittips/MRiOS-Launcher" target="_blank" rel="noopener">
+            <svg class="ic"><use href="#i-heart"/></svg> See the inspiration
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="#top"><img src="assets/icon-192.png" width="32" height="32" alt=""><span>Zenios</span></a>
+      <p>A calm, glassy Android launcher. Free, open source and ad-free forever.</p>
+      <div class="foot-links">
+        <a href="https://github.com/enternalrev/zenios" target="_blank" rel="noopener">Source</a>
+        <a href="https://github.com/enternalrev/zenios/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/enternalrev/zenios/issues" target="_blank" rel="noopener">Issues</a>
+        <a href="https://github.com/enternalrev/zenios/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+      </div>
+    </div>
+    <div class="foot-right">
+      <p><strong>No ads. No trackers. No accounts.</strong> Your Home stays yours.</p>
+      <p class="foot-small">
+        © 2026 enternalrev · Built with Kotlin &amp; Jetpack Compose · Typeface: Plus Jakarta Sans (SIL OFL) ·
+        Weather: Open-Meteo · Inspired by <a href="https://github.com/Rakshittips/MRiOS-Launcher" target="_blank" rel="noopener">MRiOS Launcher</a>.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

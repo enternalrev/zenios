@@ -1,0 +1,32 @@
+# Build outputs
+.gradle/
+.kotlin/
+build/
+**/build/
+app/release/
+dist/
+captures/
+.cxx/
+*.hprof
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Local configuration
+local.properties
+.idea/
+*.iml
+.DS_Store
+*.log
+
+# Signing material — never commit keys or credentials
+*.jks
+*.keystore
+*.p12
+*.pfx
+signing.env
+keystore.properties
+private/
+.env
+.env.*
