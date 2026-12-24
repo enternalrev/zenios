@@ -94,6 +94,13 @@ system screen for you.
 Requirements: Android 8.0 (API 26) or newer. The release APK is signed and verified in CI; the SHA-256
 checksum is published on each release page.
 
+**Zenios 1.0.0 checksum** (APK size 1,874,824 bytes):
+
+```text
+9ec4cbd889c3fbd665a8f87e6f1c75464fc08a749ec4737696b3ffcbf34d539d  zenios-1.0.0.apk
+9ec4cbd889c3fbd665a8f87e6f1c75464fc08a749ec4737696b3ffcbf34d539d  zenios.apk
+```
+
 ### Permissions, and why
 
 | Permission | Used for |
